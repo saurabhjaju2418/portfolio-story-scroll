@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saurabh Jaju — Story Scroll Portfolio</title>
+<meta name="description" content="Saurabh Jaju, Senior Software Engineer at Emirates in Dubai. Java, Spring, AI agents and MCP. Builder of Beacon and VaultFind.">
+<style>
+:root{--bg:#0b1020;--surface:#151b31;--surface2:#1c2442;--text:#f4f6ff;--muted:#b9c1dc;--accent:#ffb340;--accent2:#6ee7ff;--on-accent:#1a1200;--border:#39436b;--ok:#5eeaa0;--err:#ff9a9a;--shadow:0 24px 60px rgba(0,0,0,.45);--radius:22px}
+html[data-theme="light"]{--bg:#f6f3ec;--surface:#fffdf7;--surface2:#efe9da;--text:#191c2b;--muted:#4d546e;--accent:#b35c00;--accent2:#006b7a;--on-accent:#fff;--border:#c9c0aa;--ok:#087443;--err:#b42318;--shadow:0 24px 50px rgba(60,45,10,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--accent2)}button,select,input,textarea{font:inherit}button,select{min-height:48px;min-width:48px;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:99;background:var(--accent);color:var(--on-accent);padding:12px 18px;border-radius:12px;font-weight:800}.skip:focus{top:12px}
+/* progress */
+#progressBar{position:fixed;top:0;inset-inline-start:0;height:6px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:60}
+header{position:fixed;top:6px;inset-inline:0;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.bar{max-width:1180px;margin:auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.02em;text-decoration:none;color:var(--text);min-height:48px;display:flex;align-items:center;gap:10px}.brand b{background:var(--accent);color:var(--on-accent);padding:6px 10px;border-radius:10px}
+.controls{margin-inline-start:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:.78rem;font-weight:800;color:var(--muted)}
+select,input,textarea{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.seg{display:flex;border:1px solid var(--border);border-radius:14px;overflow:hidden}.seg button{background:var(--surface);color:var(--text);border:0;padding:10px 14px;font-weight:700}.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);text-decoration:underline;text-underline-offset:4px}
+.progressText{font-size:.85rem;color:var(--muted);font-weight:700}
+/* chapter rail */
+nav.rail{position:fixed;inset-inline-end:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:6px}
+nav.rail a{min-height:48px;min-width:48px;display:flex;align-items:center;gap:8px;justify-content:flex-end;text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:800;padding:6px}
+nav.rail .dot{width:14px;height:14px;flex:0 0 14px;border:2px solid var(--muted);border-radius:50%;background:var(--bg)}
+nav.rail a[aria-current="true"]{color:var(--text)}nav.rail a[aria-current="true"] .dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+nav.rail a[aria-current="true"] .lbl{text-decoration:underline;text-underline-offset:4px}
+main{padding-top:92px}
+.chapter{min-height:100svh;display:flex;align-items:center;position:relative;padding:90px 22px;overflow:hidden;perspective:1100px}
+.wrap{max-width:1080px;margin:auto;width:100%;position:relative;z-index:2}
+.kicker{color:var(--accent);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.82rem}
+h1,h2{line-height:1.04;margin:.35em 0;letter-spacing:-.03em}h1{font-size:clamp(3rem,9vw,6.8rem)}h2{font-size:clamp(2.4rem,6.5vw,4.8rem)}
+.lead{font-size:clamp(1.08rem,2.4vw,1.35rem);color:var(--muted);max-width:62ch}
+.bigword{position:absolute;inset-inline-start:-2%;top:8%;font-size:clamp(5rem,18vw,15rem);font-weight:1000;line-height:1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--muted) 35%,transparent);opacity:.55;white-space:nowrap;pointer-events:none;transform:translate3d(var(--mx,0px),var(--my,0px),0) rotateX(12deg);will-change:transform}
+[dir="rtl"] .bigword{letter-spacing:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateY(var(--ty,24px));opacity:var(--op,.25);transition:opacity .5s;transform-style:preserve-3d;will-change:transform}
+.card h3{margin-top:0;font-size:1.35rem}.card p,.card li{color:var(--muted);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.chips li{border:1px solid var(--border);background:var(--surface2);color:var(--text);padding:9px 14px;border-radius:999px;font-weight:750}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}.stat strong{display:block;font-size:2rem;line-height:1}.stat span{color:var(--muted);font-size:.92rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px} /* primary action always first / same position in every chapter */
+.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-weight:850}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.hint{color:var(--muted);font-size:.92rem;max-width:62ch}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none;background:radial-gradient(circle at 32% 30%,#fff8,var(--accent2) 38%,transparent 72%);width:260px;height:260px;inset-inline-end:6%;top:16%;transform:translate3d(0,var(--my,0px),0)}
+.cubeScene{width:190px;height:190px;margin:24px auto;perspective:700px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(var(--crx,-18deg)) rotateY(var(--cry,32deg));will-change:transform}
+.face{position:absolute;inset:0;display:grid;place-items:center;font-weight:1000;font-size:1.05rem;border:2px solid var(--accent2);background:color-mix(in srgb,var(--surface) 78%,transparent);border-radius:18px;backface-visibility:hidden}
+.face:nth-child(1){transform:translateZ(95px)}.face:nth-child(2){transform:rotateY(90deg) translateZ(95px)}.face:nth-child(3){transform:rotateY(180deg) translateZ(95px)}.face:nth-child(4){transform:rotateY(-90deg) translateZ(95px)}.face:nth-child(5){transform:rotateX(90deg) translateZ(95px)}.face:nth-child(6){transform:rotateX(-90deg) translateZ(95px)}
+.timeline{border-inline-start:3px solid var(--border);padding-inline-start:22px;display:grid;gap:20px}.timeline div{position:relative}.timeline div::before{content:"";position:absolute;inset-inline-start:-31px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--accent)}
+form{display:grid;gap:16px}.err{color:var(--err);font-weight:700;font-size:.92rem;min-height:1.2em}.ok{color:var(--ok);font-weight:800}
+.empty{border:2px dashed var(--border);border-radius:18px;padding:20px;color:var(--muted);max-width:62ch}
+footer{padding:40px 22px 90px;border-top:1px solid var(--border);color:var(--muted)}footer .wrap{max-width:1080px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}nav.rail .lbl{display:none}nav.rail{inset-inline-end:4px}main{padding-top:150px}.chapter{padding-inline-end:58px}.cubeScene{width:140px;height:140px}.face:nth-child(1){transform:translateZ(70px)}.face:nth-child(2){transform:rotateY(90deg) translateZ(70px)}.face:nth-child(3){transform:rotateY(180deg) translateZ(70px)}.face:nth-child(4){transform:rotateY(-90deg) translateZ(70px)}.face:nth-child(5){transform:rotateX(90deg) translateZ(70px)}.face:nth-child(6){transform:rotateX(-90deg) translateZ(70px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.card,.bigword,.orb,.cube{transform:none!important;opacity:1!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#hello" data-i18n="skip">Skip to the story</a>
+<div id="progressBar" aria-hidden="true"></div>
+<header><div class="bar">
+<a class="brand" href="#hello"><b>SJ</b><span>Saurabh Jaju</span></a>
+<span class="progressText" id="progressText" aria-live="polite"></span>
+<div class="controls">
+<div class="field"><label for="lang" data-i18n="language">Language</label>
+<select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select></div>
+<div class="field"><span id="themeLabel" style="font-size:.78rem;font-weight:800;color:var(--muted)" data-i18n="theme">Theme</span>
+<div class="seg" role="group" aria-labelledby="themeLabel">
+<button type="button" data-theme-pref="dark" aria-pressed="true">✓ <span data-i18n="dark">Dark</span></button>
+<button type="button" data-theme-pref="system" aria-pressed="false"><span data-i18n="system">System</span></button>
+<button type="button" data-theme-pref="light" aria-pressed="false"><span data-i18n="day">Day</span></button>
+</div></div>
+</div></div></header>
+
+<nav class="rail" aria-label="Chapters" id="rail"></nav>
+
+<main id="main">
+<!-- 1 -->
+<section class="chapter" id="hello" data-chapter>
+<div class="bigword" aria-hidden="true">SAURABH</div><div class="orb" aria-hidden="true"></div>
+<div class="wrap grid"><div>
+<p class="kicker" data-i18n="c1k">Chapter 1 · Hello</p>
+<h1 data-i18n="c1h">I build software people can trust.</h1>
+<p class="lead" data-i18n="c1p">I am Saurabh Jaju, a Senior Software Engineer at Emirates in Dubai, with 10+ years of experience. Scroll — this page tells my story, one chapter at a time.</p>
+<div class="actions"><a class="btn primary" href="#journey" data-i18n="start">Start the story ↓</a><a class="btn" href="#connect" data-i18n="contact">Contact</a></div>
+</div>
+<div class="card tilt"><h3 data-i18n="c1cardh">At a glance</h3>
+<ul class="chips"><li>Java</li><li>Spring</li><li data-i18n="aiAgents">AI Agents</li><li>MCP</li><li>Dubai, UAE</li></ul>
+<div class="stats"><div class="stat"><strong>10+</strong><span data-i18n="years">years of engineering</span></div>
+<div class="stat"><strong>330</strong><span data-i18n="leetcodeStat">LeetCode solutions accepted</span></div>
+<div class="stat"><strong>2</strong><span data-i18n="liveApps">live apps below</span></div></div>
+</div></div></section>
+
+<!-- 2 -->
+<section class="chapter" id="journey" data-chapter>
+<div class="bigword" aria-hidden="true">EMIRATES</div>
+<div class="wrap grid"><div>
+<p class="kicker" data-i18n="c2k">Chapter 2 · The journey</p>
+<h2 data-i18n="c2h">Airline systems, where “mostly works” is not enough.</h2>
+<p class="lead" data-i18n="c2p">At Emirates Group IT in Dubai I work on large, long-lived enterprise systems — the kind where reliability, clear APIs and careful change matter every single day.</p>
+<div class="actions"><a class="btn primary" href="#craft" data-i18n="nextCraft">Next: my craft ↓</a></div>
+</div>
+<div class="card tilt"><div class="timeline">
+<div><strong data-i18n="t1h">Enterprise Java</strong><p data-i18n="t1p">Building and modernising services that many teams and systems depend on.</p></div>
+<div><strong data-i18n="t2h">APIs first</strong><p data-i18n="t2p">Clear contracts between systems, so change in one place does not break another.</p></div>
+<div><strong data-i18n="t3h">Now: AI agents + MCP</strong><p data-i18n="t3p">Connecting AI agents to real tools and data through the Model Context Protocol — safely, with guardrails.</p></div>
+</div></div></div></section>
+
+<!-- 3 -->
+<section class="chapter" id="craft" data-chapter>
+<div class="bigword" aria-hidden="true">JAVA · MCP</div>
+<div class="wrap grid"><div>
+<p class="kicker" data-i18n="c3k">Chapter 3 · The craft</p>
+<h2 data-i18n="c3h">Old systems, new intelligence.</h2>
+<p class="lead" data-i18n="c3p">My sweet spot is the bridge: solid Java and Spring engineering on one side, practical AI agents on the other — with MCP as the safe doorway between them.</p>
+<div class="actions"><a class="btn primary" href="#beacon" data-i18n="nextBeacon">Next: Beacon ↓</a></div>
+</div>
+<div class="card tilt"><div class="cubeScene" aria-hidden="true"><div class="cube">
+<div class="face">Java</div><div class="face">Spring</div><div class="face">MCP</div><div class="face" data-i18n="aiAgents2">AI Agents</div><div class="face">APIs</div><div class="face">Dubai</div>
+</div></div><p class="hint" data-i18n="cubeHint">Keep scrolling — the cube turns with the story. (It stays still if you prefer reduced motion.)</p></div>
+</div></section>
+
+<!-- 4 -->
+<section class="chapter" id="beacon" data-chapter>
+<div class="bigword" aria-hidden="true">BEACON</div><div class="orb" aria-hidden="true"></div>
+<div class="wrap grid"><div>
+<p class="kicker" data-i18n="c4k">Chapter 4 · Built &amp; live</p>
+<h2>Beacon</h2>
+<p class="lead" data-i18n="c4p">An AI-assisted triage prototype I built and shipped as a live demo, with an MCP endpoint so agents can use it as a tool. Honest status: a working prototype, not a finished commercial product.</p>
+<div class="actions"><a class="btn primary" href="https://beacon-ctm.pages.dev/" target="_blank" rel="noopener" data-i18n="openBeacon">Open Beacon ↗</a><a class="btn" href="#vaultfind" data-i18n="nextVault">Next chapter ↓</a></div>
+</div>
+<div class="card tilt"><h3 data-i18n="c4cardh">Why it matters</h3><p data-i18n="c4cardp">Beacon shows my direction: agents that do useful work through clear tools, with a human able to check every step — not a chatbot guessing in the dark.</p>
+<ul class="chips"><li data-i18n="liveDemo">Live demo</li><li>MCP /mcp</li><li data-i18n="aiTriage">AI triage</li></ul></div>
+</div></section>
+
+<!-- 5 -->
+<section class="chapter" id="vaultfind" data-chapter>
+<div class="bigword" aria-hidden="true">VAULTFIND</div>
+<div class="wrap grid"><div>
+<p class="kicker" data-i18n="c5k">Chapter 5 · Built &amp; live</p>
+<h2>VaultFind</h2>
+<p class="lead" data-i18n="c5p">A private document vault for people whose life spans two countries, like mine between the UAE and India. Documents stay on your device — they never leave it.</p>
+<div class="actions"><a class="btn primary" href="https://vaultfind.pages.dev/" target="_blank" rel="noopener" data-i18n="openVault">Open VaultFind ↗</a><a class="btn" href="#proof" data-i18n="nextProof">Next chapter ↓</a></div>
+</div>
+<div class="card tilt"><h3 data-i18n="c5cardh">Privacy by design</h3><p data-i18n="c5cardp">Local-first storage, many languages with English as the default, and themes for day and night. Your passport scan should not need a server in another country.</p>
+<ul class="chips"><li data-i18n="localFirst">Local-first</li><li data-i18n="noUpload">No document upload</li><li data-i18n="manyLang">20 languages</li></ul></div>
+</div></section>
+
+<!-- 6 -->
+<section class="chapter" id="proof" data-chapter>
+<div class="bigword" aria-hidden="true">330</div>
+<div class="wrap grid"><div>
+<p class="kicker" data-i18n="c6k">Chapter 6 · The proof</p>
+<h2 data-i18n="c6h">330 problems. Solved, one by one.</h2>
+<p class="lead" data-i18n="c6p">I completed 330 LeetCode problems in Java — every one accepted — including the full Blind 75 set. Not for a badge: for the habit of breaking hard problems into clear steps.</p>
+<div class="actions"><a class="btn primary" href="#connect" data-i18n="nextConnect">Final chapter ↓</a></div>
+</div>
+<div class="card tilt"><div class="stats" style="grid-template-columns:1fr 1fr">
+<div class="stat"><strong>330</strong><span data-i18n="accepted">accepted solutions</span></div>
+<div class="stat"><strong>75</strong><span data-i18n="blind75">Blind 75, complete</span></div></div>
+<p data-i18n="c6cardp">Plain English: “Blind 75 complete” means I finished a well-known list of 75 core interview problems that cover the patterns most interviews test.</p></div>
+</div></section>
+
+<!-- 7 -->
+<section class="chapter" id="connect" data-chapter>
+<div class="bigword" aria-hidden="true">CODEWITHJAZZ</div>
+<div class="wrap grid"><div>
+<p class="kicker" data-i18n="c7k">Chapter 7 · Say hello</p>
+<h2 data-i18n="c7h">CodeWithJazz — and the next chapter is a conversation.</h2>
+<p class="lead" data-i18n="c7p">I share what I learn as CodeWithJazz: Java, data structures, SQL and practical AI, in plain language. If you are hiring, building, or learning — write a short intro here and copy it to send anywhere.</p>
+<div class="empty" id="emptyState"><strong data-i18n="emptyH">Nothing copied yet.</strong><br><span data-i18n="emptyP">Fill the three fields, then use the copy button. Your text stays in this browser — nothing is sent from this page.</span></div>
+<p class="ok" id="copyOk" aria-live="polite"></p>
+</div>
+<div class="card tilt">
+<form id="introForm" novalidate>
+<div class="field"><label for="fName" data-i18n="yourName">Your name</label><input id="fName" autocomplete="name" aria-describedby="eName"><span class="err" id="eName"></span></div>
+<div class="field"><label for="fTopic" data-i18n="topic">What is this about?</label><input id="fTopic" aria-describedby="eTopic" placeholder="e.g. Java role / MCP project"><span class="err" id="eTopic"></span></div>
+<div class="field"><label for="fMsg" data-i18n="message">Your message</label><textarea id="fMsg" rows="4" aria-describedby="eMsg"></textarea><span class="err" id="eMsg"></span></div>
+<p class="hint" id="disabledWhy"></p>
+<div class="actions" style="margin-top:0"><button class="btn primary" type="submit" id="copyBtn" disabled data-i18n="copyIntro">Copy my intro</button>
+<button class="btn" type="button" id="clearBtn" data-i18n="clear">Clear form</button></div>
+</form></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p><strong>Saurabh Jaju</strong> · <span data-i18n="footerRole">Senior Software Engineer, Emirates · Dubai, UAE</span></p>
+<p><a href="https://beacon-ctm.pages.dev/" target="_blank" rel="noopener">Beacon</a> · <a href="https://vaultfind.pages.dev/" target="_blank" rel="noopener">VaultFind</a> · CodeWithJazz</p>
+<p class="hint" data-i18n="footerNote">A story-scroll portfolio variant. Language and theme choices are saved on this device only.</p>
+</div></footer>
+
+<script>
+"use strict";
+const I18N={
+en:{skip:"Skip to the story",language:"Language",theme:"Theme",dark:"Dark",system:"System",day:"Day",chapter:"Chapter",of:"of",nav:["Hello","Journey","Craft","Beacon","VaultFind","Proof","Connect"],
+c1k:"Chapter 1 · Hello",c1h:"I build software people can trust.",c1p:"I am Saurabh Jaju, a Senior Software Engineer at Emirates in Dubai, with 10+ years of experience. Scroll — this page tells my story, one chapter at a time.",start:"Start the story ↓",contact:"Contact",c1cardh:"At a glance",aiAgents:"AI Agents",aiAgents2:"AI Agents",years:"years of engineering",leetcodeStat:"LeetCode solutions accepted",liveApps:"live apps below",
+c2k:"Chapter 2 · The journey",c2h:"Airline systems, where “mostly works” is not enough.",c2p:"At Emirates Group IT in Dubai I work on large, long-lived enterprise systems — the kind where reliability, clear APIs and careful change matter every single day.",nextCraft:"Next: my craft ↓",t1h:"Enterprise Java",t1p:"Building and modernising services that many teams and systems depend on.",t2h:"APIs first",t2p:"Clear contracts between systems, so change in one place does not break another.",t3h:"Now: AI agents + MCP",t3p:"Connecting AI agents to real tools and data through the Model Context Protocol — safely, with guardrails.",
+c3k:"Chapter 3 · The craft",c3h:"Old systems, new intelligence.",c3p:"My sweet spot is the bridge: solid Java and Spring engineering on one side, practical AI agents on the other — with MCP as the safe doorway between them.",nextBeacon:"Next: Beacon ↓",cubeHint:"Keep scrolling — the cube turns with the story. (It stays still if you prefer reduced motion.)",
+c4k:"Chapter 4 · Built & live",c4p:"An AI-assisted triage prototype I built and shipped as a live demo, with an MCP endpoint so agents can use it as a tool. Honest status: a working prototype, not a finished commercial product.",openBeacon:"Open Beacon ↗",nextVault:"Next chapter ↓",c4cardh:"Why it matters",c4cardp:"Beacon shows my direction: agents that do useful work through clear tools, with a human able to check every step — not a chatbot guessing in the dark.",liveDemo:"Live demo",aiTriage:"AI triage",
+c5k:"Chapter 5 · Built & live",c5p:"A private document vault for people whose life spans two countries, like mine between the UAE and India. Documents stay on your device — they never leave it.",openVault:"Open VaultFind ↗",nextProof:"Next chapter ↓",c5cardh:"Privacy by design",c5cardp:"Local-first storage, many languages with English as the default, and themes for day and night. Your passport scan should not need a server in another country.",localFirst:"Local-first",noUpload:"No document upload",manyLang:"20 languages",
+c6k:"Chapter 6 · The proof",c6h:"330 problems. Solved, one by one.",c6p:"I completed 330 LeetCode problems in Java — every one accepted — including the full Blind 75 set. Not for a badge: for the habit of breaking hard problems into clear steps.",nextConnect:"Final chapter ↓",accepted:"accepted solutions",blind75:"Blind 75, complete",c6cardp:"Plain English: “Blind 75 complete” means I finished a well-known list of 75 core interview problems that cover the patterns most interviews test.",
+c7k:"Chapter 7 · Say hello",c7h:"CodeWithJazz — and the next chapter is a conversation.",c7p:"I share what I learn as CodeWithJazz: Java, data structures, SQL and practical AI, in plain language. If you are hiring, building, or learning — write a short intro here and copy it to send anywhere.",emptyH:"Nothing copied yet.",emptyP:"Fill the three fields, then use the copy button. Your text stays in this browser — nothing is sent from this page.",yourName:"Your name",topic:"What is this about?",message:"Your message",copyIntro:"Copy my intro",clear:"Clear form",
+footerRole:"Senior Software Engineer, Emirates · Dubai, UAE",footerNote:"A story-scroll portfolio variant. Language and theme choices are saved on this device only.",
+needAll:"The copy button is off until all three fields have text — fill name, topic and message to turn it on.",ready:"Ready — the copy button is on.",copied:"✓ Copied. Paste it wherever you like.",copyFail:"Copy did not work in this browser. Select the text manually instead — your words are still in the form.",
+eName:"Please type your name so Saurabh knows who is writing.",eTopic:"Please add a short topic, for example “Java role”.",eMsg:"Please write at least a sentence (10+ characters)."},
+hi:{skip:"कहानी पर जाएँ",language:"भाषा",theme:"थीम",dark:"डार्क",system:"सिस्टम",day:"दिन",chapter:"अध्याय",of:"में से",nav:["नमस्ते","यात्रा","कला","Beacon","VaultFind","प्रमाण","संपर्क"],
+c1k:"अध्याय 1 · नमस्ते",c1h:"मैं ऐसा सॉफ़्टवेयर बनाता हूँ जिस पर लोग भरोसा कर सकें।",c1p:"मैं सौरभ जाजू हूँ, दुबई में Emirates में सीनियर सॉफ़्टवेयर इंजीनियर, 10+ साल के अनुभव के साथ। स्क्रॉल करें — यह पेज मेरी कहानी एक-एक अध्याय में सुनाता है।",start:"कहानी शुरू करें ↓",contact:"संपर्क",c1cardh:"एक नज़र में",aiAgents:"AI एजेंट",aiAgents2:"AI एजेंट",years:"साल का इंजीनियरिंग अनुभव",leetcodeStat:"LeetCode समाधान स्वीकार हुए",liveApps:"नीचे लाइव ऐप",
+c2k:"अध्याय 2 · यात्रा",c2h:"एयरलाइन सिस्टम, जहाँ “लगभग चलता है” काफ़ी नहीं।",c2p:"दुबई में Emirates Group IT में मैं बड़े, लंबे समय तक चलने वाले एंटरप्राइज़ सिस्टम पर काम करता हूँ — जहाँ हर दिन विश्वसनीयता, साफ़ API और सावधानी से बदलाव ज़रूरी है।",nextCraft:"अगला: मेरी कला ↓",t1h:"एंटरप्राइज़ Java",t1p:"ऐसी सेवाएँ बनाना और आधुनिक करना जिन पर कई टीमें और सिस्टम निर्भर हैं।",t2h:"पहले API",t2p:"सिस्टम के बीच साफ़ समझौते, ताकि एक जगह का बदलाव दूसरी जगह कुछ न तोड़े।",t3h:"अब: AI एजेंट + MCP",t3p:"Model Context Protocol के ज़रिए AI एजेंट को असली टूल और डेटा से जोड़ना — सुरक्षित तरीके से, नियमों के साथ।",
+c3k:"अध्याय 3 · कला",c3h:"पुराने सिस्टम, नई समझदारी।",c3p:"मेरी ताक़त वह पुल है: एक तरफ़ मज़बूत Java और Spring इंजीनियरिंग, दूसरी तरफ़ व्यावहारिक AI एजेंट — और बीच में MCP, सुरक्षित दरवाज़ा।",nextBeacon:"अगला: Beacon ↓",cubeHint:"स्क्रॉल करते रहें — क्यूब कहानी के साथ घूमता है। (कम गति पसंद हो तो यह स्थिर रहता है।)",
+c4k:"अध्याय 4 · बना और लाइव",c4p:"AI-सहायता वाला ट्रायज प्रोटोटाइप जो मैंने बनाकर लाइव डेमो के रूप में जारी किया, MCP एंडपॉइंट के साथ ताकि एजेंट इसे टूल की तरह इस्तेमाल कर सकें। ईमानदार स्थिति: काम करता प्रोटोटाइप, तैयार व्यावसायिक उत्पाद नहीं।",openBeacon:"Beacon खोलें ↗",nextVault:"अगला अध्याय ↓",c4cardh:"यह क्यों ज़रूरी है",c4cardp:"Beacon मेरी दिशा दिखाता है: एजेंट जो साफ़ टूल से उपयोगी काम करें, और इंसान हर कदम जाँच सके — अंधेरे में अंदाज़ा लगाने वाला चैटबॉट नहीं।",liveDemo:"लाइव डेमो",aiTriage:"AI ट्रायज",
+c5k:"अध्याय 5 · बना और लाइव",c5p:"उन लोगों के लिए निजी दस्तावेज़ तिजोरी जिनकी ज़िंदगी दो देशों में फैली है, जैसे मेरी UAE और भारत के बीच। दस्तावेज़ आपके डिवाइस पर रहते हैं — वहाँ से बाहर नहीं जाते।",openVault:"VaultFind खोलें ↗",nextProof:"अगला अध्याय ↓",c5cardh:"डिज़ाइन से ही निजता",c5cardp:"लोकल-फ़र्स्ट स्टोरेज, अंग्रेज़ी डिफ़ॉल्ट के साथ कई भाषाएँ, और दिन-रात की थीम। आपके पासपोर्ट स्कैन को दूसरे देश के सर्वर की ज़रूरत नहीं होनी चाहिए।",localFirst:"लोकल-फ़र्स्ट",noUpload:"दस्तावेज़ अपलोड नहीं",manyLang:"20 भाषाएँ",
+c6k:"अध्याय 6 · प्रमाण",c6h:"330 समस्याएँ। एक-एक करके हल।",c6p:"मैंने Java में 330 LeetCode समस्याएँ पूरी कीं — हर एक स्वीकार हुई — पूरे Blind 75 सेट सहित। बैज के लिए नहीं: कठिन समस्याओं को साफ़ कदमों में तोड़ने की आदत के लिए।",nextConnect:"अंतिम अध्याय ↓",accepted:"स्वीकार समाधान",blind75:"Blind 75, पूरा",c6cardp:"आसान भाषा में: “Blind 75 पूरा” मतलब मैंने 75 मुख्य इंटरव्यू समस्याओं की प्रसिद्ध सूची पूरी की, जो ज़्यादातर इंटरव्यू में पूछे जाने वाले पैटर्न को कवर करती है।",
+c7k:"अध्याय 7 · नमस्ते कहें",c7h:"CodeWithJazz — और अगला अध्याय एक बातचीत है।",c7p:"मैं CodeWithJazz के नाम से सीखी हुई बातें साझा करता हूँ: Java, डेटा स्ट्रक्चर, SQL और व्यावहारिक AI, आसान भाषा में। अगर आप भर्ती कर रहे हैं, बना रहे हैं या सीख रहे हैं — यहाँ छोटा परिचय लिखें और कहीं भी भेजने के लिए कॉपी करें।",emptyH:"अभी कुछ कॉपी नहीं हुआ।",emptyP:"तीनों फ़ील्ड भरें, फिर कॉपी बटन इस्तेमाल करें। आपका टेक्स्ट इसी ब्राउज़र में रहता है — इस पेज से कुछ नहीं भेजा जाता।",yourName:"आपका नाम",topic:"यह किस बारे में है?",message:"आपका संदेश",copyIntro:"मेरा परिचय कॉपी करें",clear:"फ़ॉर्म साफ़ करें",
+footerRole:"सीनियर सॉफ़्टवेयर इंजीनियर, Emirates · दुबई, UAE",footerNote:"एक स्टोरी-स्क्रॉल पोर्टफ़ोलियो संस्करण। भाषा और थीम के चुनाव सिर्फ़ इस डिवाइस पर सहेजे जाते हैं।",
+needAll:"कॉपी बटन तब तक बंद है जब तक तीनों फ़ील्ड में टेक्स्ट न हो — नाम, विषय और संदेश भरें।",ready:"तैयार — कॉपी बटन चालू है।",copied:"✓ कॉपी हो गया। जहाँ चाहें पेस्ट करें।",copyFail:"इस ब्राउज़र में कॉपी नहीं हुई। टेक्स्ट खुद चुनें — आपके शब्द फ़ॉर्म में ही हैं।",
+eName:"कृपया अपना नाम लिखें ताकि सौरभ जान सकें कि कौन लिख रहा है।",eTopic:"कृपया छोटा विषय जोड़ें, जैसे “Java भूमिका”।",eMsg:"कृपया कम से कम एक वाक्य लिखें (10+ अक्षर)।"},
+ar:{skip:"تخطَّ إلى القصة",language:"اللغة",theme:"المظهر",dark:"داكن",system:"النظام",day:"نهاري",chapter:"الفصل",of:"من",nav:["مرحبًا","الرحلة","الحرفة","Beacon","VaultFind","الدليل","تواصل"],
+c1k:"الفصل 1 · مرحبًا",c1h:"أبني برمجيات يمكن للناس الوثوق بها.",c1p:"أنا Saurabh Jaju، مهندس برمجيات أول في Emirates في دبي، بخبرة تزيد عن 10 سنوات. مرّر — هذه الصفحة تحكي قصتي فصلًا بعد فصل.",start:"ابدأ القصة ↓",contact:"تواصل",c1cardh:"نظرة سريعة",aiAgents:"وكلاء الذكاء الاصطناعي",aiAgents2:"وكلاء AI",years:"سنوات من الهندسة",leetcodeStat:"حل LeetCode مقبول",liveApps:"تطبيقان مباشران أدناه",
+c2k:"الفصل 2 · الرحلة",c2h:"أنظمة الطيران، حيث «يعمل تقريبًا» لا يكفي.",c2p:"في Emirates Group IT في دبي أعمل على أنظمة مؤسسية كبيرة وطويلة العمر — حيث الموثوقية وواجهات API الواضحة والتغيير الحذر مهمة كل يوم.",nextCraft:"التالي: حرفتي ↓",t1h:"Java للمؤسسات",t1p:"بناء وتحديث خدمات تعتمد عليها فرق وأنظمة كثيرة.",t2h:"API أولًا",t2p:"عقود واضحة بين الأنظمة، حتى لا يكسر تغيير في مكان ما مكانًا آخر.",t3h:"الآن: وكلاء AI + MCP",t3p:"ربط وكلاء الذكاء الاصطناعي بأدوات وبيانات حقيقية عبر Model Context Protocol — بأمان وضمن ضوابط.",
+c3k:"الفصل 3 · الحرفة",c3h:"أنظمة قديمة، ذكاء جديد.",c3p:"نقطة قوتي هي الجسر: هندسة Java وSpring متينة من جهة، ووكلاء ذكاء اصطناعي عمليون من جهة أخرى — وMCP هو الباب الآمن بينهما.",nextBeacon:"التالي: Beacon ↓",cubeHint:"واصل التمرير — المكعب يدور مع القصة. (يبقى ثابتًا إذا فضّلت تقليل الحركة.)",
+c4k:"الفصل 4 · بُني ومباشر",c4p:"نموذج أولي للفرز بمساعدة الذكاء الاصطناعي بنيته ونشرته كعرض مباشر، مع نقطة MCP ليستخدمه الوكلاء كأداة. الحالة بصدق: نموذج أولي يعمل، وليس منتجًا تجاريًا مكتملًا.",openBeacon:"افتح Beacon ↗",nextVault:"الفصل التالي ↓",c4cardh:"لماذا يهم",c4cardp:"يُظهر Beacon اتجاهي: وكلاء يقومون بعمل مفيد عبر أدوات واضحة، مع قدرة الإنسان على مراجعة كل خطوة — لا روبوت محادثة يخمّن في الظلام.",liveDemo:"عرض مباشر",aiTriage:"فرز بالذكاء الاصطناعي",
+c5k:"الفصل 5 · بُني ومباشر",c5p:"خزنة مستندات خاصة لمن تمتد حياتهم بين بلدين، مثلي بين الإمارات والهند. المستندات تبقى على جهازك — لا تغادره أبدًا.",openVault:"افتح VaultFind ↗",nextProof:"الفصل التالي ↓",c5cardh:"الخصوصية بالتصميم",c5cardp:"تخزين محلي أولًا، ولغات كثيرة مع الإنجليزية افتراضيًا، ومظاهر لليل والنهار. نسخة جواز سفرك لا تحتاج خادمًا في بلد آخر.",localFirst:"محلي أولًا",noUpload:"بدون رفع مستندات",manyLang:"20 لغة",
+c6k:"الفصل 6 · الدليل",c6h:"330 مسألة. حُلّت واحدة تلو الأخرى.",c6p:"أكملت 330 مسألة LeetCode بلغة Java — قُبلت كلها — بما فيها مجموعة Blind 75 كاملة. ليس من أجل شارة: بل لعادة تقسيم المشكلات الصعبة إلى خطوات واضحة.",nextConnect:"الفصل الأخير ↓",accepted:"حل مقبول",blind75:"Blind 75، مكتملة",c6cardp:"بلغة بسيطة: «Blind 75 مكتملة» تعني أنني أنهيت قائمة معروفة من 75 مسألة مقابلة أساسية تغطي الأنماط التي تختبرها معظم المقابلات.",
+c7k:"الفصل 7 · قل مرحبًا",c7h:"CodeWithJazz — والفصل التالي محادثة.",c7p:"أشارك ما أتعلمه باسم CodeWithJazz: Java وهياكل البيانات وSQL والذكاء الاصطناعي العملي، بلغة بسيطة. إن كنت توظّف أو تبني أو تتعلم — اكتب تعريفًا قصيرًا هنا وانسخه لإرساله في أي مكان.",emptyH:"لم يُنسخ شيء بعد.",emptyP:"املأ الحقول الثلاثة ثم استخدم زر النسخ. يبقى نصك في هذا المتصفح — لا يُرسل شيء من هذه الصفحة.",yourName:"اسمك",topic:"ما الموضوع؟",message:"رسالتك",copyIntro:"انسخ تعريفي",clear:"مسح النموذج",
+footerRole:"مهندس برمجيات أول، Emirates · دبي، الإمارات",footerNote:"نسخة محفظة بأسلوب قصة بالتمرير. تُحفظ اختيارات اللغة والمظهر على هذا الجهاز فقط.",
+needAll:"زر النسخ متوقف حتى تحتوي الحقول الثلاثة على نص — املأ الاسم والموضوع والرسالة لتشغيله.",ready:"جاهز — زر النسخ يعمل.",copied:"✓ تم النسخ. الصقه أينما تريد.",copyFail:"لم يعمل النسخ في هذا المتصفح. حدّد النص يدويًا — كلماتك ما تزال في النموذج.",
+eName:"يرجى كتابة اسمك ليعرف Saurabh من يكتب.",eTopic:"يرجى إضافة موضوع قصير، مثل «وظيفة Java».",eMsg:"يرجى كتابة جملة على الأقل (10+ أحرف)."}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang=localStorage.getItem("story-scroll-lang")||"en"; /* English default, never auto-switch from device locale */
+if(!I18N[lang])lang="en";
+let themePref=localStorage.getItem("story-scroll-theme")||"dark";
+const mq=matchMedia("(prefers-color-scheme: dark)"),rm=matchMedia("(prefers-reduced-motion: reduce)");
+const chapters=$$("[data-chapter]");let current=0;
+function applyTheme(){const dark=themePref==="dark"||(themePref==="system"&&mq.matches);document.documentElement.dataset.theme=dark?"dark":"light";
+$$("[data-theme-pref]").forEach(b=>{const on=b.dataset.themePref===themePref;b.setAttribute("aria-pressed",on);b.firstChild.textContent=on?"✓ ":"";});}
+mq.addEventListener?.("change",applyTheme);
+$$("[data-theme-pref]").forEach(b=>b.onclick=()=>{themePref=b.dataset.themePref;localStorage.setItem("story-scroll-theme",themePref);applyTheme();});
+function buildRail(){const t=I18N[lang];$("#rail").innerHTML=chapters.map((c,i)=>`<a href="#${c.id}" data-rail="${i}"><span class="lbl">${t.nav[i]}</span><span class="dot"></span></a>`).join("");}
+function applyLang(){const t=I18N[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});
+$("#lang").value=lang;buildRail();updateProgress();validate(false);}
+$("#lang").onchange=e=>{lang=e.target.value;localStorage.setItem("story-scroll-lang",lang);applyLang();};
+/* scroll-driven motion + progress */
+let ticking=false;
+function updateProgress(){const h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+$("#progressBar").style.width=(p*100)+"%";
+const t=I18N[lang];$("#progressText").textContent=`${t.chapter} ${current+1} ${t.of} ${chapters.length} · ${Math.round(p*100)}%`;
+$$("[data-rail]").forEach((a,i)=>i===current?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));}
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
+let best=0,bd=1e9;chapters.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=i;}
+if(!rm.matches){const local=Math.max(-1,Math.min(1,(innerHeight/2-(r.top+r.height/2))/innerHeight));
+c.style.setProperty("--mx",(local*-90)+"px");c.style.setProperty("--my",(local*70)+"px");
+const card=c.querySelector(".tilt");if(card){card.style.setProperty("--ry",(local*10)+"deg");card.style.setProperty("--rx",(local*-6)+"deg");card.style.setProperty("--ty",((1-Math.abs(local))*0+ (1-Math.min(1,Math.abs(local)+.35))*36)+"px");card.style.setProperty("--op",String(1-Math.abs(local)*.45));}
+const cube=c.querySelector(".cube");if(cube){const total=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);cube.style.setProperty("--cry",(32+total*540)+"deg");cube.style.setProperty("--crx",(-18+total*180)+"deg");}
+}});current=best;updateProgress();
+sessionStorage.setItem("story-scroll-y",String(scrollY)); /* preserve scroll position on back/reload */
+});}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+/* form: labels above fields, errors explain the fix, disabled reason shown */
+const f={name:$("#fName"),topic:$("#fTopic"),msg:$("#fMsg")};
+function validate(show=true){const t=I18N[lang];const errs={name:f.name.value.trim()?"":t.eName,topic:f.topic.value.trim()?"":t.eTopic,msg:f.msg.value.trim().length>=10?"":t.eMsg};
+if(show){$("#eName").textContent=errs.name;$("#eTopic").textContent=errs.topic;$("#eMsg").textContent=errs.msg;}
+const ok=!errs.name&&!errs.topic&&!errs.msg;$("#copyBtn").disabled=!ok;$("#disabledWhy").textContent=ok?t.ready:t.needAll;return ok;}
+Object.values(f).forEach(el=>el.addEventListener("input",()=>validate(true)));
+$("#clearBtn").onclick=()=>{Object.values(f).forEach(el=>el.value="");$("#copyOk").textContent="";$("#emptyState").hidden=false;validate(false);f.name.focus();};
+$("#introForm").onsubmit=async e=>{e.preventDefault();if(!validate(true))return;const t=I18N[lang];
+const text=`Hi Saurabh, I am ${f.name.value.trim()}.\nAbout: ${f.topic.value.trim()}\n${f.msg.value.trim()}`;
+try{await navigator.clipboard.writeText(text);$("#copyOk").textContent=t.copied;$("#emptyState").hidden=true;}
+catch{$("#copyOk").textContent=t.copyFail;}};
+applyTheme();applyLang();
+const savedY=+sessionStorage.getItem("story-scroll-y");if(savedY>0&&!location.hash)scrollTo(0,savedY);
+onScroll();
+</script>
+</body>
+</html>
